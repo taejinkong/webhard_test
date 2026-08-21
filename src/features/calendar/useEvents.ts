@@ -84,6 +84,30 @@ export function useEvents(userId: string, range: Range) {
     [events, exceptions, startIso, endIso],
   )
 
+  /** 여러 건을 한 번에 넣는다 (.ics 가져오기용) */
+  const createEvents = useCallback(
+    async (drafts: EventDraft[]) => {
+      if (drafts.length === 0) return
+      const { error } = await requireSupabase()
+        .from('events')
+        .insert(drafts.map((d) => ({ ...d, user_id: userId })))
+      if (error) throw new Error(error.message)
+      await reload()
+    },
+    [userId, reload],
+  )
+
+  /** 보이는 기간과 무관하게 전부 가져온다 (.ics 내보내기용) */
+  const fetchAllEvents = useCallback(async (): Promise<CalendarEvent[]> => {
+    const { data, error } = await requireSupabase()
+      .from('events')
+      .select('*')
+      .eq('user_id', userId)
+      .order('starts_at', { ascending: true })
+    if (error) throw new Error(error.message)
+    return (data ?? []) as CalendarEvent[]
+  }, [userId])
+
   const createEvent = useCallback(
     async (draft: EventDraft) => {
       const { error } = await requireSupabase()
@@ -193,6 +217,8 @@ export function useEvents(userId: string, range: Range) {
     error,
     reload,
     createEvent,
+    createEvents,
+    fetchAllEvents,
     updateEvent,
     deleteEvent,
     moveOccurrence,
