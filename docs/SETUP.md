@@ -8,9 +8,20 @@
 ## 1. Supabase 프로젝트 만들기
 
 1. https://supabase.com/dashboard 에서 **New project**
-2. Name은 아무거나 (예: `webhard-scheduler`), Region은 **Northeast Asia (Seoul)**
-3. Database Password는 강한 값으로 만들어 따로 보관 (앱에서는 쓰지 않지만 분실 시 복구가 번거롭습니다)
-4. 생성까지 1~2분 걸립니다
+2. 입력 화면에서:
+
+   | 항목 | 값 |
+   | --- | --- |
+   | Organization | 기본값 그대로 |
+   | GitHub (optional) | **연결하지 않음** — SQL Editor로 직접 실행합니다 |
+   | Project name | `webhard-scheduler` |
+   | Database password | **Generate a password** 로 만들어 비밀번호 관리자에 보관 |
+   | Region | **Northeast Asia (Seoul)** |
+   | Enable Data API | **켬** — supabase-js가 브라우저에서 직접 호출합니다 |
+   | Automatically expose new tables | **끔** — 마이그레이션이 필요한 권한을 직접 부여합니다 |
+   | Enable automatic RLS | **켬** |
+
+3. 생성까지 1~2분 걸립니다
 
 > 무료 티어 프로젝트는 **1주일간 요청이 없으면 자동으로 일시정지**됩니다.
 > 정지되면 대시보드에서 Restore를 누르면 됩니다.

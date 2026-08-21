@@ -81,6 +81,18 @@ create policy "own exceptions" on public.event_exceptions
 create policy "own todos" on public.todos
   for all using ((select auth.uid()) = user_id) with check ((select auth.uid()) = user_id);
 
+-- ── Data API 접근 권한 ────────────────────────────────────────────────────
+-- 프로젝트 생성 시 'Automatically expose new tables'를 꺼도 동작하도록 명시적으로 준다.
+-- 로그인해야만 쓰는 앱이므로 anon에는 아무 권한도 주지 않는다(기본값보다 좁다).
+grant usage on schema public to authenticated;
+
+grant select, insert, update, delete on
+  public.profiles,
+  public.events,
+  public.event_exceptions,
+  public.todos
+to authenticated;
+
 -- ── 가입 시 프로필 자동 생성 ──────────────────────────────────────────────
 create function public.handle_new_user()
 returns trigger
