@@ -10,3 +10,101 @@ body,
 #root {
   height: 100%;
 }
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── FullCalendar 테마 ──────────────────────────────────────────────────────
+   FullCalendar는 자체 CSS를 런타임에 주입한다. 클래스를 덮어쓰는 대신
+   공개된 CSS 변수만 바꿔서 Tailwind 팔레트에 맞춘다. */
+.fc-host {
+  --fc-border-color: var(--color-slate-200);
+  --fc-page-bg-color: transparent;
+  --fc-neutral-bg-color: var(--color-slate-50);
+  --fc-today-bg-color: color-mix(in oklab, var(--color-amber-200) 30%, transparent);
+  --fc-highlight-color: color-mix(in oklab, var(--color-slate-400) 25%, transparent);
+  --fc-list-event-hover-bg-color: var(--color-slate-50);
+  --fc-small-font-size: 0.75rem;
+  --fc-active-text: #fff;
+
+  --fc-button-text-color: var(--color-slate-700);
+  --fc-button-bg-color: #fff;
+  --fc-button-border-color: var(--color-slate-300);
+  --fc-button-hover-bg-color: var(--color-slate-100);
+  --fc-button-hover-border-color: var(--color-slate-300);
+  --fc-button-active-bg-color: var(--color-slate-900);
+  --fc-button-active-border-color: var(--color-slate-900);
+
+  color: var(--color-slate-800);
+}
+
+@media (prefers-color-scheme: dark) {
+  .fc-host {
+    --fc-border-color: var(--color-slate-800);
+    --fc-neutral-bg-color: var(--color-slate-900);
+    --fc-today-bg-color: color-mix(in oklab, var(--color-amber-400) 14%, transparent);
+    --fc-highlight-color: color-mix(in oklab, var(--color-slate-500) 30%, transparent);
+    --fc-list-event-hover-bg-color: var(--color-slate-800);
+    --fc-active-text: var(--color-slate-900);
+
+    --fc-button-text-color: var(--color-slate-200);
+    --fc-button-bg-color: var(--color-slate-900);
+    --fc-button-border-color: var(--color-slate-700);
+    --fc-button-hover-bg-color: var(--color-slate-800);
+    --fc-button-hover-border-color: var(--color-slate-700);
+    --fc-button-active-bg-color: var(--color-slate-100);
+    --fc-button-active-border-color: var(--color-slate-100);
+
+    color: var(--color-slate-200);
+  }
+
+}
+
+/* 활성 버튼은 배경이 반전되므로 글자색도 뒤집는다. FullCalendar 원본 규칙이
+   더 구체적이라 선택자를 같은 수준까지 맞춰야 이긴다. 라이트/다크 값은
+   --fc-active-text 하나로 관리해 규칙 순서에 좌우되지 않게 한다. */
+.fc-host .fc-button-primary:not(:disabled).fc-button-active,
+.fc-host .fc-button-primary:not(:disabled):active {
+  color: var(--fc-active-text);
+}
+
+.fc-host .fc-toolbar-title {
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.fc-host .fc-button {
+  border-radius: 0.5rem;
+  box-shadow: none !important;
+  font-size: 0.8125rem;
+  padding: 0.35rem 0.7rem;
+  text-transform: none;
+}
+
+.fc-host .fc-button:focus-visible {
+  outline: 2px solid var(--color-slate-500);
+  outline-offset: 2px;
+}
+
+.fc-host .fc-event {
+  border-radius: 0.3rem;
+  cursor: pointer;
+  font-size: 0.75rem;
+  padding: 0 0.15rem;
+}
+
+.fc-host .fc-daygrid-day-number,
+.fc-host .fc-col-header-cell-cushion {
+  font-size: 0.8125rem;
+  text-decoration: none;
+}
+
+/* 모바일에서는 툴바가 한 줄에 안 들어가므로 세로로 쌓는다. */
+@media (max-width: 640px) {
+  .fc-host .fc-toolbar {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+}
