@@ -70,4 +70,5 @@ supabase/migrations/   스키마 + RLS 정책
 - [x] **M4** 반복 일정 (RRULE)
 - [x] **M5** .ics 입출력, 다크 모드, 단축키
 
-> Supabase 프로젝트를 연결해야 실제 로그인과 저장이 동작합니다. 위 **배포** 항목 참고.
+> Supabase 프로젝트를 연결해야 실제 로그인과 저장이 동작합니다.
+> 설정 순서는 [docs/SETUP.md](docs/SETUP.md) 참고.
