@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { authRedirectUrl, requireSupabase } from '@/lib/supabase'
+import { toKoreanAuthError } from './authErrors'
 
 type Status =
   | { kind: 'idle' }
@@ -19,7 +20,9 @@ export default function LoginScreen() {
       options: { emailRedirectTo: authRedirectUrl() },
     })
     setStatus(
-      error ? { kind: 'error', message: error.message } : { kind: 'sent', email },
+      error
+        ? { kind: 'error', message: toKoreanAuthError(error.message) }
+        : { kind: 'sent', email },
     )
   }
 
@@ -29,7 +32,7 @@ export default function LoginScreen() {
       provider: 'google',
       options: { redirectTo: authRedirectUrl() },
     })
-    if (error) setStatus({ kind: 'error', message: error.message })
+    if (error) setStatus({ kind: 'error', message: toKoreanAuthError(error.message) })
   }
 
   return (
